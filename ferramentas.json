@@ -1,0 +1,83 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "consultar_cep",
+   "description": "Consulta o endereço de um CEP brasileiro.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "cep": {
+      "type": "string",
+      "description": "CEP com exatamente 8 dígitos, sem hífen, ponto ou espaço (exemplo: \"01310100\")."
+     }
+    },
+    "required": [
+     "cep"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "consultar_cnpj",
+   "description": "Consulta os dados cadastrais de uma empresa pelo CNPJ.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "cnpj": {
+      "type": "string",
+      "description": "CNPJ com exatamente 14 dígitos, sem ponto, barra, hífen ou espaço (exemplo: \"00000000000191\")."
+     }
+    },
+    "required": [
+     "cnpj"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "cotacao_cambio",
+   "description": "Consulta a cotação de uma moeda em reais (PTAX do Banco Central) em uma data.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "moeda": {
+      "type": "string",
+      "description": "Código ISO da moeda em maiúsculas. Aceitas: USD, EUR, GBP, JPY, CHF, CAD, AUD, DKK, NOK, SEK."
+     },
+     "data": {
+      "type": "string",
+      "description": "Data da cotação no formato AAAA-MM-DD, de um dia útil que não seja futuro."
+     }
+    },
+    "required": [
+     "moeda",
+     "data"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "listar_feriados",
+   "description": "Lista os feriados nacionais do Brasil em um ano.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ano": {
+      "type": "integer",
+      "description": "Ano com 4 dígitos, entre 1900 e 2199 (exemplo: 2026)."
+     }
+    },
+    "required": [
+     "ano"
+    ]
+   }
+  }
+ }
+]

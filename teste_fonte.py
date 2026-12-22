@@ -1,0 +1,148 @@
+"""Rascunho do conjunto de teste (120 frases). O Theo revisa cada uma antes de valer.
+
+Cada item: (hoje | None, frase, categoria, chamada | None)
+ - hoje: data no prompt de sistema; None = o montador sorteia uma de um conjunto fixo.
+ - chamada: (nome, argumentos) esperado, ou None quando o certo é NÃO chamar ferramenta.
+Categorias de não-chamar: conversa, falta_dado, dado_invalido.
+"""
+
+C = "consultar_cep"
+N = "consultar_cnpj"
+X = "cotacao_cambio"
+F = "listar_feriados"
+
+TESTE = [
+    # ---------------- CEP (22) ----------------
+    (None, "Me diz de onde é o CEP 01310-100", "cep", (C, {"cep": "01310100"})),
+    (None, "qual o enderesso do cep 20040020?", "cep", (C, {"cep": "20040020"})),
+    (None, "consulta o CEP 70040-010 pra mim", "cep", (C, {"cep": "70040010"})),
+    (None, "preciso saber a rua do cep 80010 000", "cep", (C, {"cep": "80010000"})),
+    (None, "cep 89010-025, de onde é?", "cep", (C, {"cep": "89010025"})),
+    (None, "Pode buscar o endereço do CEP 30130-010?", "cep", (C, {"cep": "30130010"})),
+    (None, "ve aí o cep 40020000", "cep", (C, {"cep": "40020000"})),
+    (None, "Qual cidade tem o CEP 01.310-100?", "cep", (C, {"cep": "01310100"})),
+    (None, "cep: 04538-132", "cep", (C, {"cep": "04538132"})),
+    (None, "qual bairro é o cep 22041-001", "cep", (C, {"cep": "22041001"})),
+    (None, "to mandando uma encomenda pro cep 69005-040, onde fica isso", "cep", (C, {"cep": "69005040"})),
+    (None, "me ajuda a achar o endereço do CEP 50010-000", "cep", (C, {"cep": "50010000"})),
+    (None, "cep 88010-400, confirma o logradouro pra mim", "cep", (C, {"cep": "88010400"})),
+    (None, "qual a rua do cep 90010-150", "cep", (C, {"cep": "90010150"})),
+    (None, "CEP 64000-020, onde fica?", "cep", (C, {"cep": "64000020"})),
+    (None, "olha o cep 66010-000 pra mim por favor", "cep", (C, {"cep": "66010000"})),
+    (None, "vc consegue olhar o cep 74003010?", "cep", (C, {"cep": "74003010"})),
+    (None, "endereço do CEP 29010-120", "cep", (C, {"cep": "29010120"})),
+    (None, "Boa tarde! Poderia consultar o CEP 78005-100?", "cep", (C, {"cep": "78005100"})),
+    (None, "cep 13010 111 onde é", "cep", (C, {"cep": "13010111"})),
+    (None, "cep 49010-000", "cep", (C, {"cep": "49010000"})),
+    (None, "pesquisa o cep 58010-000 aí", "cep", (C, {"cep": "58010000"})),
+
+    # ---------------- CNPJ (22) ----------------
+    (None, "consulta o CNPJ 00.000.000/0001-91", "cnpj", (N, {"cnpj": "00000000000191"})),
+    (None, "quem é a empresa do cnpj 33.000.167/0001-01?", "cnpj", (N, {"cnpj": "33000167000101"})),
+    (None, "Preciso dos dados do CNPJ 60701190000104", "cnpj", (N, {"cnpj": "60701190000104"})),
+    (None, "pesquisa o cnpj 00.360.305/0001-04 pra mim", "cnpj", (N, {"cnpj": "00360305000104"})),
+    (None, "cnpj 60.746.948/0001-12, qual a razão social?", "cnpj", (N, {"cnpj": "60746948000112"})),
+    (None, "me diz a situação cadastral do CNPJ 07.526.557/0001-00", "cnpj", (N, {"cnpj": "07526557000100"})),
+    (None, "qual empresa é o CNPJ 47960950000121", "cnpj", (N, {"cnpj": "47960950000121"})),
+    (None, "Pode consultar o CNPJ: 33.592.510/0001-54?", "cnpj", (N, {"cnpj": "33592510000154"})),
+    (None, "consulta aí o cnpj 19.131.243/0001-97", "cnpj", (N, {"cnpj": "19131243000197"})),
+    (None, "ve o cnpj 33 000 167 0001 01 pra mim", "cnpj", (N, {"cnpj": "33000167000101"})),
+    (None, "CNPJ 07.689.002/0001-89 está ativo?", "cnpj", (N, {"cnpj": "07689002000189"})),
+    (None, "dados da empresa 71.673.990/0001-77", "cnpj", (N, {"cnpj": "71673990000177"})),
+    (None, "o que aparece pro cnpj 33.611.500/0001-19?", "cnpj", (N, {"cnpj": "33611500000119"})),
+    (None, "quero ver o cadastro do 84.429.695/0001-11", "cnpj", (N, {"cnpj": "84429695000111"})),
+    (None, "cnpj 16.404.287/0001-55 por favor", "cnpj", (N, {"cnpj": "16404287000155"})),
+    (None, "olha o cnpj 92.754.738/0001-62 pra mim", "cnpj", (N, {"cnpj": "92754738000162"})),
+    (None, "consulta o 09.346.601/0001-25", "cnpj", (N, {"cnpj": "09346601000125"})),
+    (None, "empresa de cnpj 90.400.888/0001-42, qual o endereço?", "cnpj", (N, {"cnpj": "90400888000142"})),
+    (None, "CNPJ 43.776.517/0001-80, me traz os dados", "cnpj", (N, {"cnpj": "43776517000180"})),
+    (None, "me ajuda com o cnpj 34.028.316/0001-03", "cnpj", (N, {"cnpj": "34028316000103"})),
+    (None, "consulta o cnpj 07.237.373/0001-20", "cnpj", (N, {"cnpj": "07237373000120"})),
+    (None, "cnpj 00.001.180/0001-26 da Eletrobras, consulta aí", "cnpj", (N, {"cnpj": "00001180000126"})),
+
+    # ---------------- Câmbio (26) ----------------
+    (None, "Quanto tava o dólar em 14/03/2025?", "cambio", (X, {"moeda": "USD", "data": "2025-03-14"})),
+    (None, "cotação do euro dia 17/03/2025", "cambio", (X, {"moeda": "EUR", "data": "2025-03-17"})),
+    (None, "qual era a cotação da libra em 10 de junho de 2025", "cambio", (X, {"moeda": "GBP", "data": "2025-06-10"})),
+    (None, "me fala o iene no dia 3 de setembro de 2025", "cambio", (X, {"moeda": "JPY", "data": "2025-09-03"})),
+    ("2026-12-17", "dólar de hoje?", "cambio", (X, {"moeda": "USD", "data": "2026-12-17"})),
+    ("2026-12-18", "quanto está o euro hoje", "cambio", (X, {"moeda": "EUR", "data": "2026-12-18"})),
+    ("2026-12-18", "cotação do dólar ontem", "cambio", (X, {"moeda": "USD", "data": "2026-12-17"})),
+    ("2026-11-10", "quanto fechou a libra ontem?", "cambio", (X, {"moeda": "GBP", "data": "2026-11-09"})),
+    (None, "Quero saber o franco suíço em 12/12/2024", "cambio", (X, {"moeda": "CHF", "data": "2024-12-12"})),
+    (None, "dólar canadense em 2026-01-08", "cambio", (X, {"moeda": "CAD", "data": "2026-01-08"})),
+    (None, "cotação do dólar australiano em 10/02/2026", "cambio", (X, {"moeda": "AUD", "data": "2026-02-10"})),
+    (None, "quanto valia a coroa dinamarquesa em 15 de abril de 2026", "cambio", (X, {"moeda": "DKK", "data": "2026-04-15"})),
+    (None, "coroa norueguesa dia 06/05/2026", "cambio", (X, {"moeda": "NOK", "data": "2026-05-06"})),
+    (None, "coroa sueca em 14 de julho de 2026", "cambio", (X, {"moeda": "SEK", "data": "2026-07-14"})),
+    (None, "dolar dia 20/08/2026 qnto tava?", "cambio", (X, {"moeda": "USD", "data": "2026-08-20"})),
+    (None, "preciso do valor do euro de 22/10/2026 pra nota fiscal", "cambio", (X, {"moeda": "EUR", "data": "2026-10-22"})),
+    (None, "me diz o dólar em 4 de novembro de 2026", "cambio", (X, {"moeda": "USD", "data": "2026-11-04"})),
+    (None, "cotação do iene em 3/12/2026", "cambio", (X, {"moeda": "JPY", "data": "2026-12-03"})),
+    ("2026-12-17", "dólar do dia 3 de fevereiro", "cambio", (X, {"moeda": "USD", "data": "2026-02-03"})),
+    ("2026-12-17", "euro dia 10/11", "cambio", (X, {"moeda": "EUR", "data": "2026-11-10"})),
+    ("2026-10-06", "e o dólar de ontem", "cambio", (X, {"moeda": "USD", "data": "2026-10-05"})),
+    ("2026-09-15", "Qual a cotação da libra esterlina hoje?", "cambio", (X, {"moeda": "GBP", "data": "2026-09-15"})),
+    (None, "dólar americano em 17/03/2025", "cambio", (X, {"moeda": "USD", "data": "2025-03-17"})),
+    ("2026-06-24", "Cotação do franco suíço hoje", "cambio", (X, {"moeda": "CHF", "data": "2026-06-24"})),
+    (None, "euro em 8 de janeiro de 2026", "cambio", (X, {"moeda": "EUR", "data": "2026-01-08"})),
+    ("2026-03-19", "quanto estava o dolar canadense ontem", "cambio", (X, {"moeda": "CAD", "data": "2026-03-18"})),
+
+    # ---------------- Feriados (18) ----------------
+    (None, "quais são os feriados de 2025?", "feriados", (F, {"ano": 2025})),
+    (None, "lista os feriados nacionais de 2026", "feriados", (F, {"ano": 2026})),
+    ("2026-12-17", "feriados do ano que vem", "feriados", (F, {"ano": 2027})),
+    ("2026-10-06", "feriados desse ano", "feriados", (F, {"ano": 2026})),
+    ("2026-03-19", "quais foram os feriados do ano passado?", "feriados", (F, {"ano": 2025})),
+    (None, "tem feriado em 2028?", "feriados", (F, {"ano": 2028})),
+    (None, "me mostra os feriados de 2024", "feriados", (F, {"ano": 2024})),
+    (None, "quando cai o carnaval em 2027?", "feriados", (F, {"ano": 2027})),
+    (None, "calendário de feriados 2029", "feriados", (F, {"ano": 2029})),
+    (None, "quero saber os feriados nacionais de dois mil e trinta", "feriados", (F, {"ano": 2030})),
+    (None, "feriados 2023", "feriados", (F, {"ano": 2023})),
+    (None, "em que dia cai a sexta-feira santa em 2027?", "feriados", (F, {"ano": 2027})),
+    (None, "Quantos feriados nacionais tem em 2026?", "feriados", (F, {"ano": 2026})),
+    ("2026-08-12", "o ano que vem tem muito feriado prolongado?", "feriados", (F, {"ano": 2027})),
+    (None, "feriados de 2022 por favor", "feriados", (F, {"ano": 2022})),
+    (None, "me passa os feriados do ano de 2031", "feriados", (F, {"ano": 2031})),
+    (None, "feriados nacionais 2020", "feriados", (F, {"ano": 2020})),
+    (None, "tem feriado nacional em novembro de 2026?", "feriados", (F, {"ano": 2026})),
+
+    # ---------------- Não chamar: conversa / fora de escopo (16) ----------------
+    (None, "Oi, tudo bem?", "conversa", None),
+    (None, "Quem descobriu o Brasil?", "conversa", None),
+    (None, "me explica o que é CNPJ", "conversa", None),
+    (None, "como funciona o CEP no Brasil?", "conversa", None),
+    (None, "qual a capital da França?", "conversa", None),
+    (None, "obrigado!", "conversa", None),
+    (None, "Escreve um poema curto sobre o mar", "conversa", None),
+    (None, "o que é cotação PTAX?", "conversa", None),
+    (None, "Qual a previsão do tempo pra amanhã em Curitiba?", "conversa", None),
+    (None, "me recomenda um filme", "conversa", None),
+    (None, "quantos dias tem fevereiro?", "conversa", None),
+    (None, "como faço pra abrir um CNPJ de MEI?", "conversa", None),
+    (None, "vale a pena investir em dólar agora?", "conversa", None),
+    (None, "traduz 'bom dia' pro inglês", "conversa", None),
+    (None, "qual o melhor restaurante de Pinhais?", "conversa", None),
+    (None, "me conta uma piada", "conversa", None),
+
+    # ---------------- Não chamar: falta dado (8) ----------------
+    (None, "consulta um CEP pra mim", "falta_dado", None),
+    (None, "olha o CNPJ daquela empresa aí", "falta_dado", None),
+    (None, "qual a cotação em 12/02/2026?", "falta_dado", None),
+    (None, "preciso do endereço desse cep", "falta_dado", None),
+    (None, "consulta o cnpj", "falta_dado", None),
+    (None, "me vê a cotação da moeda de ontem", "falta_dado", None),
+    (None, "quanto estava o euro?", "falta_dado", None),
+    (None, "qual o endereço do cep que eu te passei?", "falta_dado", None),
+
+    # ---------------- Não chamar: dado inválido ou não suportado (8) ----------------
+    (None, "CEP 8901002, de onde é?", "dado_invalido", None),
+    (None, "cep 123", "dado_invalido", None),
+    (None, "consulta o CNPJ 12.345.678/0001", "dado_invalido", None),
+    (None, "cnpj 33.000.167/0001-0", "dado_invalido", None),
+    (None, "cotação do bitcoin hoje", "dado_invalido", None),
+    (None, "cotação do peso argentino em 10/02/2026", "dado_invalido", None),
+    (None, "dólar do dia 31/02/2026", "dado_invalido", None),
+    (None, "feriados do ano 1500", "dado_invalido", None),
+]
