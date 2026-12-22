@@ -13,7 +13,7 @@ Modelo: https://huggingface.co/Tbss7/qwen2.5-0.5b-funcoes-ptbr-lora
 
 Só conta como acerto se a função e todos os argumentos saírem exatamente iguais ao esperado. Quando o certo é não chamar nada, qualquer resposta em texto vale.
 
-| Rodada | O que mudou | Teste meu (120 frases) | Teste de outras pessoas (39) |
+| Rodada | O que mudou | Teste revisado por mim (120) | Teste de outras pessoas (39) |
 |---|---|---|---|
 | sem treino | | 32,5% | 41% |
 | r01 | primeira receita, 2 épocas | 94,2% | 90% |
@@ -48,4 +48,4 @@ Depois coloque `treino.jsonl` e `teste.jsonl` em `Meu Drive/fine-tuning/funcoes-
 
 ## Sobre o uso de IA
 
-É um projeto de estudo. O Claude escreveu o código, gerou os dados sintéticos, rascunhou as frases de teste (que eu revisei) e propôs as mudanças de cada rodada, que eu aprovei.
+É um projeto de estudo. Usei um assistente de IA para me auxiliar durante o projeto.
